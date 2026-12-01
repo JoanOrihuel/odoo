@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+access_hola_mundo_v3,hola_mundo_v3.hola_mundo_v3,hola_mundo_v3.hola_mundo_v3,base.group_user,crud,
