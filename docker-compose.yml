@@ -40,7 +40,7 @@ services:
     container_name: postgres_final
     # Permitiendo acceder a la base de datos desde el host
     ports:
-      - 5432:5432
+      - 5433:5432
     environment:
       - POSTGRES_PASSWORD=odoo
       - POSTGRES_USER=odoo
