@@ -1,25 +1,151 @@
 <odoo>
   <data>
-    <!-- explicit list view definition -->
+    <!-- DISH: List & Form -->
     <record model="ir.ui.view" id="dish_view_list">
-      <field name="name">kitchen_joan list</field>
+      <field name="name">kitchen_joan.dish.list</field>
       <field name="model">kitchen_joan.dish</field>
       <field name="arch" type="xml">
         <list>
           <field name="name"/>
-          <field name="description"/>
+          <field name="price"/>
+          <field name="available"/>
         </list>
       </field>
     </record>
 
+    <record model="ir.ui.view" id="dish_view_form">
+      <field name="name">kitchen_joan.dish.form</field>
+      <field name="model">kitchen_joan.dish</field>
+      <field name="arch" type="xml">
+        <form>
+          <sheet>
+            <group>
+              <field name="name"/>
+              <field name="description"/>
+              <field name="price"/>
+              <field name="preparation_time"/>
+              <field name="available"/>
+              <field name="category_id"/>
+              <field name="menu_ids" widget="many2many_tags"/>
+              <field name="ingredient_ids" widget="many2many_tags"/>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
 
-    <!-- actions opening views on models -->
     <record model="ir.actions.act_window" id="dish_action">
       <field name="name">Platos</field>
       <field name="res_model">kitchen_joan.dish</field>
       <field name="view_mode">list,form</field>
     </record>
 
+
+    <!-- CATEGORY: List & Form -->
+    <record model="ir.ui.view" id="category_view_list">
+      <field name="name">kitchen_joan.category.list</field>
+      <field name="model">kitchen_joan.category</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="name"/>
+        </list>
+      </field>
+    </record>
+
+    <record model="ir.ui.view" id="category_view_form">
+      <field name="name">kitchen_joan.category.form</field>
+      <field name="model">kitchen_joan.category</field>
+      <field name="arch" type="xml">
+        <form>
+          <sheet>
+            <group>
+              <field name="name"/>
+              <field name="dish_ids"/>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="category_action">
+      <field name="name">Categorias</field>
+      <field name="res_model">kitchen_joan.category</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+
+    <!-- MENU: List & Form -->
+    <record model="ir.ui.view" id="menu_view_list">
+      <field name="name">kitchen_joan.menu.list</field>
+      <field name="model">kitchen_joan.menu</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="name"/>
+          <field name="menu_type"/>
+        </list>
+      </field>
+    </record>
+
+    <record model="ir.ui.view" id="menu_view_form">
+      <field name="name">kitchen_joan.menu.form</field>
+      <field name="model">kitchen_joan.menu</field>
+      <field name="arch" type="xml">
+        <form>
+          <sheet>
+            <group>
+              <field name="name"/>
+              <field name="description"/>
+              <field name="menu_type"/>
+              <field name="start_date"/>
+              <field name="end_date"/>
+              <field name="is_active"/>
+              <field name="dish_ids" widget="many2many_tags"/>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="menu_action">
+      <field name="name">Menus</field>
+      <field name="res_model">kitchen_joan.menu</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+
+    <!-- INGREDIENT: List & Form -->
+    <record model="ir.ui.view" id="ingredient_view_list">
+      <field name="name">kitchen_joan.ingredient.list</field>
+      <field name="model">kitchen_joan.ingredient</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="name"/>
+        </list>
+      </field>
+    </record>
+
+    <record model="ir.ui.view" id="ingredient_view_form">
+      <field name="name">kitchen_joan.ingredient.form</field>
+      <field name="model">kitchen_joan.ingredient</field>
+      <field name="arch" type="xml">
+        <form>
+          <sheet>
+            <group>
+              <field name="name"/>
+              <field name="description"/>
+              <field name="is_allergen"/>
+              <field name="dish_ids" widget="many2many_tags"/>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="ingredient_action">
+      <field name="name">Ingredientes</field>
+      <field name="res_model">kitchen_joan.ingredient</field>
+      <field name="view_mode">list,form</field>
+    </record>
 
 
     <!-- Top menu item -->
@@ -31,6 +157,11 @@
     <!-- actions -->
     <menuitem name="Platos" id="kitchen_joan.menu_1_list" parent="kitchen_joan.menu_1"
               action="dish_action"/>
-
+    <menuitem name="Categorias" id="kitchen_joan.menu_2_list" parent="kitchen_joan.menu_1"
+              action="category_action"/>
+    <menuitem name="Menus" id="kitchen_joan.menu_3_list" parent="kitchen_joan.menu_1"
+              action="menu_action"/>
+    <menuitem name="Ingredientes" id="kitchen_joan.menu_4_list" parent="kitchen_joan.menu_1"
+              action="ingredient_action"/>
   </data>
 </odoo>
