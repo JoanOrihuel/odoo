@@ -1,0 +1,42 @@
+<odoo>
+  <data>
+    <!-- Vista de lista de tecnologías -->
+    <record model="ir.ui.view" id="technology_view_list">
+      <field name="name">tasks_joan.technology.list</field>
+      <field name="model">tasks_joan.technology</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="name"/>
+          <field name="description"/>
+        </list>
+      </field>
+    </record>
+
+    <!-- Vista de formulario de tecnologías -->
+    <record model="ir.ui.view" id="technology_view_form">
+      <field name="name">tasks_joan.technology.form</field>
+      <field name="model">tasks_joan.technology</field>
+      <field name="arch" type="xml">
+        <form>
+          <sheet>
+            <field name="image" widget="image" class="oe_avatar"/>
+            <group>
+              <field name="name"/>
+              <field name="description"/>
+              <field name="task_ids" widget="many2many_tags"/>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+
+    <!-- Acción de tecnologías -->
+    <record model="ir.actions.act_window" id="tasks_joan.technology_action">
+      <field name="name">Tecnologías</field>
+      <field name="res_model">tasks_joan.technology</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+  </data>
+</odoo>

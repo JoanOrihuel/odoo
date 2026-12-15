@@ -1,0 +1,43 @@
+<odoo>
+  <data>
+    <!-- MENU: List & Form -->
+    <record model="ir.ui.view" id="menu_view_list">
+      <field name="name">kitchen_joan.menu.list</field>
+      <field name="model">kitchen_joan.menu</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="name"/>
+          <field name="menu_type"/>
+        </list>
+      </field>
+    </record>
+
+    <record model="ir.ui.view" id="menu_view_form">
+      <field name="name">kitchen_joan.menu.form</field>
+      <field name="model">kitchen_joan.menu</field>
+      <field name="arch" type="xml">
+        <form>
+          <sheet>
+            <group>
+              <field name="name"/>
+              <field name="description"/>
+              <field name="menu_type"/>
+              <field name="start_date"/>
+              <field name="end_date"/>
+              <field name="is_active"/>
+              <field name="total_price"/>
+              <field name="dish_ids" widget="many2many_tags"/>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="menu_action">
+      <field name="name">Menus</field>
+      <field name="res_model">kitchen_joan.menu</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+  </data>
+</odoo>

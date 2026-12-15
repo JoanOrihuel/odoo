@@ -1,0 +1,36 @@
+<odoo>
+  <data>
+    <!-- CATEGORY: List & Form -->
+    <record model="ir.ui.view" id="category_view_list">
+      <field name="name">kitchen_joan.category.list</field>
+      <field name="model">kitchen_joan.category</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="name"/>
+        </list>
+      </field>
+    </record>
+
+    <record model="ir.ui.view" id="category_view_form">
+      <field name="name">kitchen_joan.category.form</field>
+      <field name="model">kitchen_joan.category</field>
+      <field name="arch" type="xml">
+        <form>
+          <sheet>
+            <group>
+              <field name="name"/>
+              <field name="dish_ids"/>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="category_action">
+      <field name="name">Categorias</field>
+      <field name="res_model">kitchen_joan.category</field>
+      <field name="view_mode">list,form</field>
+    </record>
+    
+  </data>
+</odoo>
