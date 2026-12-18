@@ -30,6 +30,7 @@
           <field name="priority"/>
           <field name="sprint_id"/>
           <field name="technology_ids" widget="many2many_tags"/>
+          <field name="user_id"/>
         </group>
       </sheet>
       </form>

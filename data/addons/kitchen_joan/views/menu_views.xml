@@ -27,6 +27,7 @@
               <field name="is_active"/>
               <field name="total_price"/>
               <field name="dish_ids" widget="many2many_tags"/>
+              <field name="user_id"/>
             </group>
           </sheet>
         </form>
